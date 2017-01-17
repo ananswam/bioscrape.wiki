@@ -1,0 +1,66 @@
+# Installation
+
+## Prereqs and Dependencies
+
+### Required dependencies
+
+#### C++ Compiler
+
+This package relies heavily on Cython, which is an extension of Python that converts Cython code to C/C++ and then compiles it to make it extremely fast. As such, you will need a C++ compiler and build system with the ability to compile C++ to dynamic libraries. This is different on different operating systems.
+
+##### Linux
+
+The standard compiler is g++. If you type g++ at the terminal, you should get an error message about no input files, and not an error message that says "command not found". If the command isn't found, you can install g++ (along with a bunch of other things) with the following terminal command on Ubuntu, which will require your password. If you are not using Ubuntu, then there should be a similar way to install software.
+
+    sudo apt-get install build-essential
+
+##### Mac OS
+
+On Mac, if you type g++ at the terminal, you should get an error that says something like "no input files". If you get an error saying something like "command not found," you will need to install [Xcode](https://developer.apple.com/xcode/downloads/). This will give you all the tools you need.
+
+##### Windows
+
+The standard compiler on Windows is the one that comes with Visual C++. I'm not an expert on using Cython with Windows, but as a reference, please see the official Cython documentation [here](https://github.com/cython/cython/wiki/InstallingOnWindows).
+
+#### Python dependencies
+
+##### The easy way
+
+The easy way to get all the required Python dependencies is to use [Anaconda](https://www.continuum.io/downloads). Make sure you download the Python 3 version for your machine (32 or 64 bit). If you already have Anaconda, then no need to download and install again.
+
+Once you have installed Anaconda, running the following commands will get you ready to install and use this package.
+
+    conda update conda
+    conda update anaconda
+    conda update numpy scipy matplotlib cython
+
+##### The hard way
+
+If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, and cython. You will also want jupyter in order to view and run the example notebooks.
+
+## Setup Instructions
+
+To install the bioscrape package, first check it out or download and extract it from GitHub [here](https://github.com/ananswam/bioscrape_distr). YOU MUST RENAME THE DIRECTORY FROM bioscrape_distr to bioscrape. Then, on the terminal move to the bioscrape directory and execute the following commands.
+
+    python setup.py build_ext
+    python setup.py install
+
+The first command should compile the code on your computer and if successful might show a couple of warnings about Numpy being deprecated (due to Cython) but no errors. If this works, the second command will copy the files to your official libraries folder so they can be imported from your Python session.
+
+### Uninstalling
+
+If you want to uninstall, simply go to your site-packages folder for your Python distribution and delete the bioscrape directory as well as the bioscrape .egg file if one exists. This will uninstall the package.
+
+### Installing locally (not recommended)
+
+If you're a Python expert and want to use the package locally, only run the first command.
+
+    python setup.py build_ext
+
+This will build the files into a local subdirectory called build/lib/bioscrape, where the lib might have a suffix with the details of your operating system. You can import bioscrape if you run Python from the lib directory, IF you first copy the __init__.py file from the main directory into the build/lib/bioscrape directory.
+
+## Testing and Examples
+
+To test the code and see some examples, run the [testing notebook](https://github.com/ananswam/bioscrape_distr/blob/master/examples.ipynb) and see if it works.
+
+If all the tests work fine, then you are successfully installed. Check out the [usage page] (Usage) to get going with actually using the package.
