@@ -4,9 +4,15 @@
 
 ### Required dependencies
 
+**Important:** To use this package you must be using a **64-bit** version of Python **3**.
+
 #### C++ Compiler
 
-This package relies heavily on Cython, which is an extension of Python that converts Cython code to C/C++ and then compiles it to make it extremely fast. As such, you will need a C++ compiler and build system with the ability to compile C++ to dynamic libraries. This is different on different operating systems.
+This package relies heavily on Cython, which is an extension of Python that converts Cython code to C/C++ and then compiles it to make it extremely fast. As such, you will need a C++ compiler and build system with the ability to compile C++ to dynamic libraries. This is different on different operating systems. The package has been tested with the following operating systems:
+
+1. Mac OS X El Capitan and Sierra
+2. Ubuntu 16.04
+3. Windows 10
 
 ##### Linux
 
@@ -20,13 +26,13 @@ On Mac, if you type g++ at the terminal, you should get an error that says somet
 
 ##### Windows
 
-The standard compiler on Windows is the one that comes with Visual C++. I'm not an expert on using Cython with Windows, but as a reference, please see the official Cython documentation [here](https://github.com/cython/cython/wiki/InstallingOnWindows).
+The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](http://landinghub.visualstudio.com/visual-cpp-build-tools). Once you have it installed, Python's setup procedure will automatically find the compiler when it runs.
 
 #### Python dependencies
 
 ##### The easy way
 
-The easy way to get all the required Python dependencies is to use [Anaconda](https://www.continuum.io/downloads). Make sure you download the Python 3 version for your machine (32 or 64 bit). If you already have Anaconda, then no need to download and install again.
+The easy way to get all the required Python dependencies is to use [Anaconda](https://www.continuum.io/downloads). Make sure you download the Python 3 version for your machine (64 bit). If you already have Anaconda, then no need to download and install again.
 
 Once you have installed Anaconda, running the following commands will get you ready to install and use this package.
 
@@ -39,6 +45,8 @@ Once you have installed Anaconda, running the following commands will get you re
 If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, and cython. You will also want jupyter in order to view and run the example notebooks.
 
 ## Setup Instructions
+
+Once you have Anaconda installed and updated along with the appropriate C++ compiler for your platform as outlined above, the installation process is the same on all operating systems. It is detailed below.
 
 To install the bioscrape package, first check it out or download and extract it from GitHub [here](https://github.com/ananswam/bioscrape_distr). YOU MUST RENAME THE DIRECTORY FROM bioscrape_distr to bioscrape. Then, on the terminal move to the bioscrape directory and execute the following commands.
 
