@@ -4,6 +4,12 @@
 
 If you prefer to learn by example, then check out the [example notebook] (https://github.com/ananswam/bioscrape_distr/blob/master/examples.ipynb).
 
+To run the testing notebook, from the main package directory, run the command
+
+    jupyter notebook
+
+and you should have a browser window open with a file system. Click on the file examples.ipynb to open the examples notebook. Hit Shift+Enter to execute the cells that have code in them. Enjoy!
+
 ## Overview 
 
 There are fundamentally 3 parts to the package. If you want to simply *simulate* some biological circuits and maybe do parameter sweeps or whatever, you only need to know about parts 1 and 2. If you want to do parameter inference as well, then you'll need all 3 parts. If you have your own preferred method for parameter inference, you can still use parts 1 and 2 and build your own inference method on top of them.
