@@ -39,10 +39,11 @@ Once you have installed Anaconda, running the following commands will get you re
     conda update conda
     conda update anaconda
     conda update numpy scipy matplotlib cython
+    conda update sympy
 
 ##### The hard way
 
-If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, and cython. You will also want jupyter in order to view and run the example notebooks.
+If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, sympy, and cython. You will also want jupyter in order to view and run the example notebooks.
 
 ## Setup Instructions
 
