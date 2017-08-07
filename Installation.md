@@ -50,12 +50,18 @@ If you don't like Anaconda, you can also use your own Python distribution and ju
 
 Once you have Anaconda installed and updated along with the appropriate C++ compiler for your platform as outlined above, the installation process is the same on all operating systems. It is detailed below.
 
-To install the bioscrape package, first check it out or download and extract it from GitHub [here](https://github.com/ananswam/bioscrape_distr). YOU MUST RENAME THE DIRECTORY FROM bioscrape_distr to bioscrape. Then, on the terminal move to the bioscrape directory and execute the following commands.
+To install the bioscrape package, first check it out or download and extract it from GitHub [here](https://github.com/ananswam/bioscrape_distr). Then, on the terminal move to the bioscrape_distr directory and execute the following commands.
 
-    python setup.py build_ext
+    cd ..
+    mv bioscrape_distr bioscrape
+    cd bioscrape
     python setup.py install
 
-The first command should compile the code on your computer and if successful might show a couple of warnings about Numpy being deprecated (due to Cython) but no errors. If this works, the second command will copy the files to your official libraries folder so they can be imported from your Python session.
+The first three commands rename the directory from `bioscrape_distr` to `bioscrape` to match the package name. The fourth commands installs the package.
+
+Alternatively, you can simply rename the `bioscrape_distr` directory to `bioscrape` yourself and then run `python setup.py install` from the `bioscrape` directory.
+
+The installation will cause a bunch of C++ to be compiled. This may create a bunch of warnings and text. If there are no **errors**, you are fine and have probably completed a successful installation and can attempt to run the testing notebook.
 
 ### Uninstalling
 
