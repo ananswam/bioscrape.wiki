@@ -99,6 +99,43 @@ Also, the keyword t refers to time. An expression like
 
 would enforce a reaction to have no rate until time reaches 60, after which it has a constant rate of beta. The heaviside function allows you to essentially model events within the reaction rate.
 
+Here is an exhaustive list of all possible constructions in the general expression type.
+
+##### Available functions
+
+In addition to the usual parentheses, exponents, mutiplication/division, addition/subtraction, the following functions are possible.
+
+The following gives time.
+
+    t
+
+The following gives cell volume.
+
+    volume
+
+The following computes the natural logarithm.
+
+    log(x)
+
+The following computes the exponential.
+
+    exp(x)
+
+The following computes the absolute value. Note the case!! Must be uppercase A.
+
+    Abs(x)
+
+The following computes the maximum or minimum of a bunch of values. Note the case!! Must be uppercase M.
+
+    Max(x,y,z)
+    Min(x,y,z)
+
+The two following statements both compute the Heaviside step function. This is 1 if x is positive and 0 otherwise. Case does not matter here.
+
+    heaviside(x)
+    Heaviside(x)
+
+
 ### Types of delays
 
 The delays are also specified by a type and relevant fields. A delay must be specified for each reaction.
