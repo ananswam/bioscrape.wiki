@@ -85,4 +85,4 @@ To run the testing notebook, from the main package directory, run the command
 
 and you should have a browser window open with a file system. Click on the file examples.ipynb to open the examples notebook. Hit Shift+Enter to execute the cells that have code in them. Enjoy!
 
-If all the tests work fine, then you are successfully installed. Check out the [usage page] (Usage) to get going with actually using the package.
+If all the tests work fine, then you are successfully installed. Check out the [usage page](Usage) to get going with actually using the package.
