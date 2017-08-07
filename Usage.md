@@ -24,7 +24,7 @@ There are fundamentally 3 parts to the package. If you want to simply *simulate*
 
 ### Important: Naming Rules
 
-As a rule, names should not contain any strange characters. Basically, only use alpha numeric characters and underscores in the names of parameters and species and do not start names with numbers. Do not use whitespace, colons, semicolons, ^, |, etc. as part of your species and parameter names.
+As a rule, names should not contain any strange characters. Basically, only use alpha numeric characters and underscores in the names of parameters and species and do not start names with numbers. Do not use whitespace, colons, semicolons, ^, |, etc. as part of your species and parameter names. Additionally, simple functions like abs, log, exp, and heaviside are reserved keywords for functions, so do not use them as variable names. Also, the variable t is reserved for time and should not be used as a variable name. The word volume is reserved for cell volume and also should not be used as a variable name.
 
 ### Overview
 
@@ -59,54 +59,29 @@ A mass action propensity requires one constant parameter k as well as the specie
 
 If there is volume, then the rate will scale appropriately with the number of species. For example, a constitutive reaction's rate will scale proportionally with volume, a unimolecular reaction's rate will be independent of volume, and a bimolecular reaction's rate will scale as 1 / volume.
 
-
-#### Hill functions
-
-    <propensity type="hillpositive" k="k1" K="K1" n="n" s1="X" />
-
-This propensity will create a propensity of the following form.
-
-    k1 * (X/K1)^n / ( 1 + (X/K1)^n )
-
-If you create a propensity with type "hillnegative", then the fields required are the same and the propensity will be of this form instead.
-
-    k1 * 1 / ( 1 + (X/K1)^n )
-
-If there is volume involved, then the X will be replaced by the concentration of X rather than its absolute amount when computing the propensity.
-
-
-##### Proportional Hill functions
-
-    <propensity type="proportionalhillpositive" k="k1" K="K1" n="n" s1="X" d="D" />
-
-If you have a Hill function type rate that is first order in one species X but saturates in another, then you can use a proportional Hill function type which simply multiplies the Hill functions above by D. The above code would generate the following propensity.
-
-    k1 * D * (X/K1)^n / ( 1 + (X/K1)^n )
-
-Similarly, using proportionalhillnegative for your type would get you the following rate.
-
-    <propensity type="proportionalhillnegative" k="k1" K="K1" n="n" s1="X" d="D" />
-    k1 * D * 1 / ( 1 + (X/K1)^n )
-
-In the case of there being volume, the D species will remain as its absolute species, while X will be replaced by its concentration (amount of X / cell volume).
-
 #### General Propensities
 
-If these propensity types don't work for you, you can also create any custom combination of species, parameters, numbers, and volume that you can assemble together with standard parentheses, exponents, addition/subtraction and  multiplication/division. However, using this type of propensity might be somewhat slower than the above types so always use the above types when you can if you want fast simulations.
+If these propensity types don't work for you, you can also create any custom combination of species, parameters, numbers, and volume that you can assemble together with standard parentheses, exponents, addition/subtraction and  multiplication/division. The general propensities also can handle functions of time as well as step functions, log, and exp. However, using this type of propensity might be somewhat slower, so always use the massaction type when you can if you want fast simulations.
 
-    <propensity type="general" rate=" 0.15 + X * (X+|Kx)^-1 * Y^|n * (Y^|n+|Ky^|n)^-1" />
+    <propensity type="general" rate=" 0.15 + X / (X+_Kx) * Y^_n / (Y^_n+_Ky^_n)" />
+    <propensity type="general" rate="log(exp(heaviside(t-4)*(t-4)))*_beta" />
+    <propensity type="general" rate="(x+1)**2-x**2-2*x-1+t*_alpha" />
 
-In this spec, subtraction and division are not allowed, but you can just multiply by something raised to the -1 power or add something multiplied by -1.
+The rate field contains the entire form of the propensity. In this case, we have a small leak of 0.15 added to an AND gate on two species X and Y, where both X and Y must be high for this reaction to fire. Note that the parser needs to know what is a species and what is a parameters, so parameter named are tagged with a preceding underscore character to let the parser know that what follows is a parameter. The top line specifies three parameters Kx, Ky, and n, and creates a sum of 0.15 with a product of Hill functions in X and Y where the Hill coefficient for X is 1, but the Hill coefficient for Y is a parameter n. The next two lines show the more complex expressions that are possible.
 
-The rate field contains the entire form of the propensity. In this case, we have a small leak of 0.15 added to an AND gate on two species X and Y, where both X and Y must be high for this reaction to fire. Note that the parser needs to know what is a species and what is a parameters, so parameter named are tagged with a preceding "|" character to let the parser know that what follows is a parameter. This line specifies three parameters Kx, Ky, and n, and creates a sum of 0.15 with a product of Hill functions in X and Y where the Hill coefficient for X is 1, but the Hill coefficient for Y is a parameter n.
-
-This type of rate can be super general, but it MAY be slower than the above rates, so try and use it only when you really need to use it.
+This type of rate can be super general, but it can be about 50% slower than the above rates, so try and use it only when you really need to use it.
 
 The keyword volume refers to the volume. This term is evaluated to the volume if you're doing a volume based simulation or 1.0 otherwise. For example,
 
     volume * X
 
 would be just X when doing a volume less simulation or the volume multiplied by X if you're doing a simulation with volume.
+
+Also, the keyword t refers to time. An expression like
+
+    heaviside(t-60.0)*_beta
+
+would enforce a reaction to have no rate until time reaches 60, after which it has a constant rate of beta. The heaviside function allows you to essentially model events within the reaction rate.
 
 ### Types of delays
 
@@ -154,7 +129,7 @@ To do simulations with volume, you must specify growth and division dynamics for
 
 #### Growth Dynamics
 
-With volume simulations, you must specify the cell's growth and division dynamics. There is only one cell growth model available. It is called the StochasticTimeThresholdVolume and can be initialized as followed.
+With volume simulations, you must specify the cell's growth and division dynamics. There are two cell growth models available. One is called the StochasticTimeThresholdVolume and can be initialized as followed.
 
     v = StochasticTimeThresholdVolume(cell_division_time,division_volume,noise)
     junk = np.zeros(10,)
@@ -162,13 +137,30 @@ With volume simulations, you must specify the cell's growth and division dynamic
 
 Here, the object is initialized with a desired cell division time and a volume at which to divide. The volume must be initialized with the current time and volume. The two junk arguments correspond to the current state and parameters. This volume object however does not depend on the state/parameters and so we can just pass in a junk argument into the initialize function. In this volume model, the cell grows exponentially at a rate set by the cell division time and then divides when it reached the division_volume with some noise specified by the noise parameter. A normal value of the noise parameter is 0.05.
 
+The general volume growth model allows the growth rate to depend on the state.
+
+    growth_rate = '0.1 * (1 - toxin / _scaling_parameter)'
+    v = StateDependentVolume(2.0, 0.05, growth_rate ,m)
+    v.py_initialize(junk, junk, 0.0, 1.0)
+
+This creates a volume model where the cell's growth rate decreases as the amount of toxin increases. Again, the 2.0 is the division volume, and 0.05 is a noise parameter that makes it so the division volume is not always exactly 2.0. The growth_rate is a string that contains the algebraic expression for the growth rate, and m is a Model object that contains the species toxin and parameter scaling_parameter. Again, this volume object does not depend on the state/parameters for initialization, so we can pass in junk to initialize. Once this volume has been created, simulations can be performed as normal for the Model m with a growth rate that varies as a function of the state.
+
 #### Partitioning (Division)
 
-There is only one model available for partitioning at cell division. It is called the PerfectBinomialVolumeSplitter and can be created as follows.
+There are two models for partitioning at cell division. The first one is simpler. It is called the PerfectBinomialVolumeSplitter and can be created as follows.
 
+    from bioscrape.simulator import PerfectBinomialVolumeSplitter
     p = PerfectBinomialVolumeSplitter()
 
 When the cell divides, this partitioning method will simply split the cell's volume exactly in half and split all the species with probability 0.5.
+
+The second is the GeneralVolumeSplitter.
+
+    from bioscrape.simulator import GeneralVolumeSplitter
+    vsplit = GeneralVolumeSplitter()
+    vsplit.py_set_partitioning({"perfect": ['mRNA'],"duplicate": ['genome_DNA']},m)
+
+The third line here tells the splitter that mRNA should be divided perfectly between the daughter cells, while the genome_DNA should be duplicated and each daughter cell should receive a copy. Any species not explicitly mentioned will be partitioned binomially. 
 
 #### Simulating with growth and division AND delay
 
