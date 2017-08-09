@@ -10,7 +10,7 @@ In order to use SBML files, please see the final example in the examples noteboo
 
 3. Species will be initialized to their initialAmount field when it is nonzero. If the initialAmount is zero, then the initialConcentration will be used instead.
 
-4. Multiple compartments or anything related to having compartments will not be supported. No warnings will be provided for this.
+4. Any information about compartments will be ignored. Bioscrape will only parse in information about reactions, species, and rates. If your model has more than one compartment or the compartment changes in volume, these facts will be ignored.
 
 5. Assignment rules are supported, but any other type of rule will be ignored and an associated warning will be printed out.
 
