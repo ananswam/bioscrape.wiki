@@ -41,6 +41,7 @@ Once you have installed Anaconda, running the following commands will get you re
     conda update numpy scipy matplotlib cython
     conda update sympy
     conda install -c SBMLTeam python-libsbml
+    pip install emcee
 
 ##### The hard way
 
