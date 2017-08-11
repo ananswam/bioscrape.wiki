@@ -34,7 +34,7 @@ The standard compiler on Windows is the one that comes with Visual C++. You can 
 
 The easy way to get all the required Python dependencies is to use [Anaconda](https://www.continuum.io/downloads). Make sure you download the Python 3 version for your machine (64 bit). If you already have Anaconda, then no need to download and install again.
 
-Once you have installed Anaconda, running the following commands will get you ready to install and use this package. numpy,scipy,matplotlib, cython, and sympy are absolutely required to use the software. libsbml is optional, but it is required if you want to import SBML model files.
+Once you have installed Anaconda, running the following commands will get you ready to install and use this package. numpy,scipy,matplotlib, cython, and sympy are absolutely required to use the software. libsbml is optional, but it is required if you want to import SBML model files. Running the following commands should get everything installed that you need.
 
     conda update conda
     conda update anaconda
@@ -45,7 +45,7 @@ Once you have installed Anaconda, running the following commands will get you re
 
 ##### The hard way
 
-If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, sympy, and cython. You will also want jupyter in order to view and run the example notebooks. libsbml is required if you want to import SBML files.
+If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, sympy, and cython. Also, make sure you have the emcee package. You will also want jupyter in order to view and run the example notebooks. libsbml is required if you want to import SBML files.
 
 ## Setup Instructions
 
