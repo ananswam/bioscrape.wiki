@@ -55,6 +55,14 @@ To install the bioscrape package, first check it out or download and extract it 
 
     python setup.py install
 
+Alternatively, if you have git installed, you can get bioscrape by just running the following commands from the terminal, which will automatically get the repository and then install the package.
+
+    git clone https://github.com/ananswam/bioscrape
+    cd bioscrape
+    python setup.py install
+
+
+
 The installation will cause a bunch of C++ to be compiled. This may create a bunch of warnings and text. If there are no **errors**, you are fine and have probably completed a successful installation and can attempt to run the testing notebook.
 
 ### Uninstalling
