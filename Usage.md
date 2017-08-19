@@ -18,7 +18,7 @@ In order to use SBML files, please see the final example in the examples noteboo
 
 ## Examples
 
-If you prefer to learn by example, then check out the [example notebook] (https://github.com/ananswam/bioscrape/blob/master/examples.ipynb).
+If you prefer to learn by example, then check out the [example notebook] (https://github.com/ananswam/bioscrape/blob/master/examples/examples.ipynb).
 
 To run the testing notebook, from the main package directory, run the command
 
