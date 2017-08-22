@@ -36,10 +36,13 @@ The easy way to get all the required Python dependencies is to use [Anaconda](ht
 
 Once you have installed Anaconda, running the following commands will get you ready to install and use this package. numpy,scipy,matplotlib, cython, and sympy are absolutely required to use the software. libsbml is optional, but it is required if you want to import SBML model files. Running the following commands should get everything installed that you need.
 
+To make sure your anaconda is updated, run the following two commands. These are unnecessary if you have just installed anaconda.
+
     conda update conda
     conda update anaconda
-    conda update numpy scipy matplotlib cython
-    conda update sympy
+
+Then, in order to get the required dependencies, run the following two commands.
+
     conda install -c SBMLTeam python-libsbml
     pip install emcee
 
