@@ -41,9 +41,9 @@ To make sure your anaconda is updated, run the following two commands. These are
     conda update conda
     conda update anaconda
 
-Then, in order to get the required dependencies, run the following two commands.
+Then, in order to get the required dependencies, run the following commands.
 
-    conda install -c SBMLTeam python-libsbml
+    conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython
     pip install emcee
 
 ##### The hard way
