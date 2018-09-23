@@ -24,6 +24,10 @@ The standard compiler is g++. If you type g++ at the terminal, you should get an
 
 On Mac, if you type g++ at the terminal, you should get an error that says something like "no input files". If you get an error saying something like "command not found," you will need to install [Xcode](https://developer.apple.com/xcode/downloads/). This will give you all the tools you need.
 
+If you are trying to install and are getting errors that suggest some files are not being found, you most likely need to install the Xcode Developer Tools in addition to just Xxode itself. To do this, running the following command in the terminal should be sufficient.
+
+    xcode-select --install
+
 ##### Windows
 
 The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](http://landinghub.visualstudio.com/visual-cpp-build-tools). Once you have it installed, Python's setup procedure will automatically find the compiler when it runs.
