@@ -13,7 +13,7 @@ The bioscrape package is a Python package for doing the types of modeling and co
 
 [Citing and Feedback](#citing-and-feedback)
 
-Core Feature Documentation
+###Core Feature Documentation
 
 * [BioSCRAPE XML](BioSCRAPE-XML)
 
