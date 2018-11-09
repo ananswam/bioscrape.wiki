@@ -5,11 +5,31 @@ The bioscrape package is a Python package for doing the types of modeling and co
 
 ## Table of Contents
 
+[Overview](Overview)
+
 [Installation](Installation)
 
-[Usage](Usage)
+[Examples](Examples)
 
 [Citing and Feedback](#citing-and-feedback)
+
+Core Feature Documentation
+
+* [BioSCRAPE XML](BioSCRAPE XML)
+
+* [Model-API-(In-beta)] (Model-API-(In-beta))
+
+* [Simulators](Simulators)
+
+* [Propensities](Propensities)
+
+* [Delays](Delays)
+
+* [Cell Lineage Simulation](Cell Lineage Simulation)
+
+* [Parameter Inference and Identification](Parameter Inference and Identification)
+
+* [SBML Support](SBML Support)
 
 ## Citing and Feedback
 
