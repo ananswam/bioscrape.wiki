@@ -38,5 +38,5 @@ If the delay is Gaussian, then it is distributed according to a normal distribut
 
 If the delay is distributed with a gamma distribution as is commonly the case in biological circuits, then you can specify that the delay type is gamma with k1 and theta1 being parameters that contain the k and theta parameters of the gamma distribution.
 
-#Specifying Custom Delay Objects:
+# Specifying Custom Delay Objects:
 TODO
