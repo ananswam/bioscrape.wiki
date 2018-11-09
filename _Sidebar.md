@@ -10,7 +10,7 @@
 
 [Citing and Feedback](#citing-and-feedback)
 
-### Core Feature Documentation
+### Documentation
 
 * [BioSCRAPE XML](BioSCRAPE-XML)
 
