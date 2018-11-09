@@ -29,7 +29,7 @@ RULE Specification: TODO
 
 SPECIE and PARAMETER DECLARATION AND INITIALIZATION: TODO
 
-# General Equations: 
+### General Equations: 
 General propensities and assignment rules make use of general algebraic equations. The kinds of expressions and functions supported are detailed below.
 
 ## Variables in General Equations
