@@ -1,9 +1,9 @@
 This page is an overview of an internal model API for bioscrape currently in the WPDev Branch. This API allows for models to be constructed programmatically as well as through BioSCRAPE XML or SBML files.
 
-# Creating Models: 
+# Creating Models
 Models can be created from bioscape xml files, lists of species, reactions, parameters, and rules, or a combination of the above.
 
-## bioscrape.types.Model.__init__ [Constructor]:
+## bioscrape.types.Model.__init__ [Constructor]
 
 Inputs: 
 * filename = None: the filename of a bioscrape xml file.
@@ -13,18 +13,18 @@ Inputs:
 * rules = []: A list of rules to add to the model. Rules are represented as tuples: (rule_type (str), rule_attributes (dictionary), rule_frequency (str)). See create_rule for more details. 
 
 
-# Creating Reactions: 
+# Creating Reactions
 Reactions can be created automatically if they use the default supported types with Model.create_reaction. Reactions with custom delay types and propensity types (such as user defined delays and propensities) can be added to the model with Model._add_reaction.
 
 ## Model.create_reaction
-Required Inputs:
+#### Required Inputs:
 * reactants (list): a list of reactant specie names (strs)
 * products (list): a list of product specie names (strs)
 * propensity_type (str):  the type of propensity
   * Supported types: "massaction", "hillpositive", "proportionalhillpositive", "hillnegative", "proportionalhillnegative", "general"
 * propensity_param_dict: a dictionary of parameters for the given propensity type
 
-Optional Inputs:
+#### Optional Inputs:
 * delay_type = None: a str indicating the type of delay
   * Supported types: "fixed", "gaussian", and "gamma"
 * delay_reactants = []: a list of delay reaction reactant specie names (str)
@@ -33,12 +33,12 @@ Optional Inputs:
 
 ## Model._add_reaction
 
-Inputs:
+#### Inputs:
 * reaction_update_dict: A dictionary species_index (accessible via Model.species2index) --> stochiometric change (a positive integer for species created by the reaction, a negative integer for species consumed by the reaction, and 0 for catalysts). Only species involved in the reaction as inputs or outputs should be in the dictionary.
 * propensity_object: An instance of a propensity object
 * propensity_param_dict: a dictionary of propensity object parameters used by the propensity_object.initialize function.
 
-Optional Inputs:
+#### Optional Inputs:
 * delay_reaction_update_dict = {}: same as reaction_update_dict but occurs with a delay.
 * delay_object = None: An instance of a delay object.
 * delay_param_dict = {}: a dictionary of delay object parameters used by the delay_object.initialize function. 
@@ -49,7 +49,7 @@ Rules take the form of algebraic expressions involving species and parameters wh
 ## Model.create_rule:
 Creates a rule using one of the supported rule types.
 
-Inputs:
+#### Inputs:
 * rule_type (str): the type of rule
   * Supported Types: 'additive' and 'assignment'
 * rule_attributes (dict): a dictionary of rule attributes and parameters
@@ -63,20 +63,20 @@ Species are usually added automatically from reactions and rules. However they c
 ## Model.set_species:
 Sets the value of multiple species stored in a dictionary. Species not already in the model will not be added this way. Recommended function for changing initial conditions.
 
-Inputs:
+#### Inputs:
 * species_dict: specie_name (str) --> species value (double)
 
 ## Model._set_species_value:
 Sets the value of one species and adds it to the model if it has not already been added.
 
-Inputs:
+#### Inputs:
 * specie (str): specie name
 * value (double): specie value
 
 ## Model._add_species:
 Adds a specie to the model with default value of 0.
 
-Inputs:
+#### Inputs:
 * species (str): species name
 
 # Adding and Setting Parameters
@@ -84,13 +84,13 @@ Inputs:
 ## Model.set_params:
 Sets the value of multiple parameters stored in a dictionary. Parameters not already in the model will not be added this way.
 
-Inputs:
+#### Inputs:
 * param_dict: param_name (str) --> param value (double)
 
 ## Model._add_param
 Adds a parameter to the model, with the default value nan.
 
-Inputs:
+#### Inputs:
 * parameter_name (str): The name of the parameter.
 
 ## Model.set_parameter:
