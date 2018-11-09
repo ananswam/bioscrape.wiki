@@ -23,7 +23,7 @@ The propensity field specifies the reaction rate/propensity. The type field tell
 
 The delay field specifies the delay. The type field again tells you the type of delay. In this case, we have a fixed delay, and the delay="tx_delay" tells us that parameter tx_delay contains the value of that fixed delay.
 
-Details on different kinds of propensities and delays can be found in the propensity functions and delay functions wiki pages, respectively.
+Details on different kinds of [propensities](Propensities) and [delays](Delays) can be found in the propensity functions and delay functions wiki pages, respectively.
 
 RULE Specification: TODO
 
