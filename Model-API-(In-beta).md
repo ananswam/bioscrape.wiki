@@ -66,7 +66,7 @@ Sets the value of multiple species stored in a dictionary. Species not already i
 #### Inputs:
 * species_dict: specie_name (str) --> species value (double)
 
-## Model._set_species_value:
+## Model._set_species_value
 Sets the value of one species and adds it to the model if it has not already been added.
 
 #### Inputs:
