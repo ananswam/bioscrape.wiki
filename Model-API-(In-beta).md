@@ -46,7 +46,7 @@ Reactions can be created automatically if they use the default supported types w
 # Adding Rules
 Rules take the form of algebraic expressions involving species and parameters which are updated periodically during simulation.
 
-## Model.create_rule:
+## Model.create_rule
 Creates a rule using one of the supported rule types.
 
 #### Inputs:
@@ -60,7 +60,7 @@ Creates a rule using one of the supported rule types.
 # Adding and Setting Species Values
 Species are usually added automatically from reactions and rules. However they can also be added directly and have their initial conditions changed (the default is always 0). 
 
-## Model.set_species:
+## Model.set_species
 Sets the value of multiple species stored in a dictionary. Species not already in the model will not be added this way. Recommended function for changing initial conditions.
 
 #### Inputs:
@@ -73,7 +73,7 @@ Sets the value of one species and adds it to the model if it has not already bee
 * specie (str): specie name
 * value (double): specie value
 
-## Model._add_species:
+## Model._add_species
 Adds a specie to the model with default value of 0.
 
 #### Inputs:
@@ -81,7 +81,7 @@ Adds a specie to the model with default value of 0.
 
 # Adding and Setting Parameters
 
-## Model.set_params:
+## Model.set_params
 Sets the value of multiple parameters stored in a dictionary. Parameters not already in the model will not be added this way.
 
 #### Inputs:
@@ -93,7 +93,7 @@ Adds a parameter to the model, with the default value nan.
 #### Inputs:
 * parameter_name (str): The name of the parameter.
 
-## Model.set_parameter:
+## Model.set_parameter
 Sets the value of a parameter and adds it to the model (if its not already in the model).
 
 Inputs:
