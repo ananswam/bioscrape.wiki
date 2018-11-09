@@ -17,7 +17,7 @@ Core Feature Documentation
 
 * [BioSCRAPE XML](BioSCRAPE-XML)
 
-* [Model-API-(In-beta)](Model-API-(In-beta))
+* [Model API (In beta)](Model-API-(In-beta))
 
 * [Simulators](Simulators)
 
@@ -25,11 +25,11 @@ Core Feature Documentation
 
 * [Delays](Delays)
 
-* [Cell Lineage Simulation](Cell Lineage Simulation)
+* [Cell Lineage Simulation](Cell-Lineage-Simulation)
 
-* [Parameter Inference and Identification](Parameter Inference and Identification)
+* [Parameter Inference and Identification](Parameter-Inference-and-Identification)
 
-* [SBML Support](SBML Support)
+* [SBML Support](SBML-Support)
 
 ## Citing and Feedback
 
