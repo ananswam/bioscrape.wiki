@@ -15,9 +15,9 @@ The bioscrape package is a Python package for doing the types of modeling and co
 
 Core Feature Documentation
 
-* [BioSCRAPE XML](BioSCRAPE XML)
+* [BioSCRAPE XML](BioSCRAPE-XML)
 
-* [Model-API-(In-beta)] (Model-API-(In-beta))
+* [Model-API-(In-beta)](Model-API-(In-beta))
 
 * [Simulators](Simulators)
 
