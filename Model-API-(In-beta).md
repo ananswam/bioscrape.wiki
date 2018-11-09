@@ -5,7 +5,7 @@ Models can be created from bioscape xml files, lists of species, reactions, para
 
 ## bioscrape.types.Model.__init__ [Constructor]
 
-Inputs: 
+#### Inputs: 
 * filename = None: the filename of a bioscrape xml file.
 * species = []: A list of species (str) to add to the model.
 * reactions = []: A list of reactions to add to the model. Reactions without delay are represented as tuples: (reactants (list of str), products (list of str), propensity_type (str), propensity_parameters (dictionary)) Reactions with delay are represented by larger tuples: (reactants (list of str), products (list of str), propensity_type (str), propensity_param_dict delay_type (str), delay_reactants (list of str), delay_products (list of str), delay_parameters (dictionary)). See create_reaction for more details.
