@@ -23,6 +23,7 @@ Reactions can be created automatically if they use the default supported types w
 * propensity_type (str):  the type of propensity
   * Supported types: "massaction", "hillpositive", "proportionalhillpositive", "hillnegative", "proportionalhillnegative", "general"
 * propensity_param_dict: a dictionary of parameters for the given propensity type
+  * Specifications of the attributes required by each propensity type can be found in the [propensity](Propensities) section.
   * Note: parameter dictionaries can be of the form {key (str) -> var_name (str)} or {key (str) --> var_val (float or a string representation of a float)}. In the first case, the parameter var_name must be added with a value explicitly. In the second case, dummy variables are automatically created in the model and set to the value var_val.
 
 #### Optional Inputs:
@@ -31,6 +32,7 @@ Reactions can be created automatically if they use the default supported types w
 * delay_reactants = []: a list of delay reaction reactant specie names (str)
 * delay_products: a list of delay reaction products specie names (str)
 * delay_param_dict: a dictionary of the parameters for the delay distribution
+  * Specifications of the attributes required by each delay type can be found in the [delay](Delays) section.
   * Note: parameter dictionaries can be of the form {key (str) -> var_name (str)} or {key (str) --> var_val (float or a string representation of a float)}. In the first case, the parameter var_name must be added with a value explicitly. In the second case, dummy variables are automatically created in the model and set to the value var_val.
 
 ## Model._add_reaction
@@ -39,12 +41,14 @@ Reactions can be created automatically if they use the default supported types w
 * reaction_update_dict: A dictionary species_index (accessible via Model.species2index) --> stochiometric change (a positive integer for species created by the reaction, a negative integer for species consumed by the reaction, and 0 for catalysts). Only species involved in the reaction as inputs or outputs should be in the dictionary.
 * propensity_object: An instance of a propensity object
 * propensity_param_dict: a dictionary of propensity object parameters used by the propensity_object.initialize function.
+  * Specifications of the attributes required by each propensity type can be found in the [propensity](Propensities) section.
   * Note: parameter dictionaries can be of the form {key (str) -> var_name (str)} or {key (str) --> var_val (float or a string representation of a float)}. In the first case, the parameter var_name must be added with a value explicitly. In the second case, dummy variables are automatically created in the model and set to the value var_val.
 
 #### Optional Inputs:
 * delay_reaction_update_dict = {}: same as reaction_update_dict but occurs with a delay.
 * delay_object = None: An instance of a delay object.
 * delay_param_dict = {}: a dictionary of delay object parameters used by the delay_object.initialize function.
+  * Specifications of the attributes required by each delay type can be found in the [delay](Delays) section.
   * Note: parameter dictionaries can be of the form {key (str) -> var_name (str)} or {key (str) --> var_val (float or a string representation of a float)}. In the first case, the parameter var_name must be added with a value explicitly. In the second case, dummy variables are automatically created in the model and set to the value var_val.
 
 # Adding Rules
@@ -57,7 +61,7 @@ Creates a rule using one of the supported rule types.
 * rule_type (str): the type of rule
   * Supported Types: 'additive' and 'assignment'
 * rule_attributes (dict): a dictionary of rule attributes and parameters
-  *Required attributes: 'Equation' --> Algebraic Rule Equation written using BioSCRAPE conventions
+  * Required attributes: 'Equation' --> Algebraic Rule Equation written using BioSCRAPE conventions
 * rule_frequency (str): frequency of how often the rule is updated.
   * Supported Frequencies: "repeated" (updated every simulation step)
 
