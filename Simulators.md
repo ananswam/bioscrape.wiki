@@ -1,4 +1,4 @@
-For examples of how to actually do simulations, check the [examples] (https://github.com/ananswam/bioscrape_distr/blob/master/examples.ipynb).
+For examples of how to actually do simulations, check the [examples] (https://github.com/ananswam/bioscrape/blob/master/examples/examples.ipynb).
 
 # Built-in Simulators
 
