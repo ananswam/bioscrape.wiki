@@ -7,7 +7,7 @@ bioscrape.lineage is a wrapper around the original bioscrape.types and bioscrape
 bioscrape.lineage supports SSA simulation and SSA with Delay Simulation of single cells. Cell lineages can be simulated via the following methods: TODO
 
 ### Rules
-Cell growth, death, and division be modeled as Rule objects, which are evaluated every simulation step. There are 3 overarching Rule types: DivisionRules, VolumeRules, DeathRules. A number of different sub-classes exist for each of these as well which are optimized to ensure fast simulation.
+Cell growth, death, and division be modeled as Rule objects, which are evaluated every simulation step. There are 3 overarching Rule types: DivisionRules, VolumeRules, DeathRules. A number of different sub-classes exist 
 
 ### Events
 Alternatively, cell growth, death, and division can be modeled as Event Objects which fire according to an internal [propensity](Propensities). There are 3 overarching Event types: DivisionEvents, VolumeEvents, and DeathEvents.
