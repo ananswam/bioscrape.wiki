@@ -1,4 +1,4 @@
-This section details the deprecated Cell Lineage Simulation Functionality. For documentation on the newer bioscrape.lineages package, see [lineage package documentation](Lineage Package).
+This section details the deprecated Cell Lineage Simulation Functionality. For documentation on the newer bioscrape.lineages package, see [lineage package documentation](Lineage-Package).
 
 ### Volume
 
