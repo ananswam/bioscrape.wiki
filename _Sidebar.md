@@ -22,7 +22,7 @@
 
 * [Delays](Delays)
 
-* [Cell Lineage Simulation](Cell-Lineage-Simulation)
+* [Cell Lineage Simulation](Lineage-Package)
 
 * [Parameter Inference and Identification](Parameter-Inference-and-Identification)
 
