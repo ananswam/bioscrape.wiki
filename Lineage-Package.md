@@ -1,0 +1,1 @@
+This documentation covers the cell-population simulation capabilities of bioscrape as defined in the bioscrape.lineage package. For documentation of the original bioscrape cell lineage functionality, see [Deprecated Documentation: Cell Lineage Simulation].
