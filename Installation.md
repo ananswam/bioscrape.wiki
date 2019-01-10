@@ -64,7 +64,7 @@ To install the bioscrape package, first check it out or download and extract it 
 
 Alternatively, if you have pip installed, you can get bioscrape by just running the following command from the terminal, which will automatically get the repository and then install the package.
 
-    pip install git+https://github.com/ananswam/bioscrape
+    pip install https://github.com/ananswam/bioscrape/archive/v0.0.1.tar.gz
 
 The installation will cause a bunch of C++ to be compiled. This may create a bunch of warnings and text. If there are no **errors**, you are fine and have probably completed a successful installation and can attempt to run the testing notebook.
 
