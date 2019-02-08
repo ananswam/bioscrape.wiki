@@ -30,7 +30,7 @@ If you are trying to install and are getting errors that suggest some files are 
 
 ##### Windows
 
-The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](http://landinghub.visualstudio.com/visual-cpp-build-tools). Once you have it installed, Python's setup procedure will automatically find the compiler when it runs.
+The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](https://visualstudio.microsoft.com/visual-cpp-build-tools/). Once you have it installed, Python's setup procedure will automatically find the compiler when it runs.
 
 #### Python dependencies
 
@@ -50,9 +50,11 @@ Then, in order to get the required dependencies, run the following commands.
     conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython
     pip install emcee
 
-##### The hard way
+##### The hard way (NOT RECOMMENDED)
 
-If you don't like Anaconda, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, sympy, and cython. Also, make sure you have the emcee package. You will also want jupyter in order to view and run the example notebooks. libsbml is required if you want to import SBML files.
+Please use anaconda to ensure that bioscrape installs properly.
+
+If you really really don't like Anaconda for some reason, you can also use your own Python distribution and just make sure you have updated versions of numpy, scipy, matplotlib, sympy, and cython. Also, make sure you have the emcee package. You will also want jupyter in order to view and run the example notebooks. libsbml is required if you want to import SBML files.
 
 ## Setup Instructions
 
