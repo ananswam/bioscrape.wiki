@@ -1,5 +1,7 @@
 # Types of propensities
 
+Below the different built in propensity types are outlined using bioscrape XML. These propensities can also be called using the model API Model.create_propensity and Model.create_reaction functions. These functions both take the argument propensity_type which is the same as the type attribute in bioscrape XML and propensity_param_dict which is a dictionary containing all other attributes in the bioscrape XML. For example, propensity_type for the mass action propensity below is "massaction" and the propensity_param_dict would be {"k":"k1", "species":"X*Y*Z"}.
+
 ## Mass Action
 
     <propensity type="massaction" k="k1" species="X*Y*Z" />
@@ -9,16 +11,29 @@ A mass action propensity requires one constant parameter k as well as the specie
 If there is volume, then the rate will scale appropriately with the number of species. For example, a constitutive reaction's rate will scale proportionally with volume, a unimolecular reaction's rate will be independent of volume, and a bimolecular reaction's rate will scale as 1 / volume.
 
 ## Positive Hill Function
-TODO
+
+    <propensity type="hillpositive" s1="X" k="k1" K="K1" n="n1"/>
+
+A positive hill function propensity with input species s1, maximal rate k, cooperativity n, centered at K. For example, the above propensity would result in the general form rate(X) = k * X^n1 / (K^n1 + X^n1).
 
 ## Negative Hill Function
-TODO
+
+    <propensity type="hillnegative" s1="X" k="k1" K="K1" n="n1"/>
+
+A negative hill function propensity with input species s1, maximal rate k, cooperativity n, centered at K. For example, the above propensity would result in the general form rate(X) = k * 1 / (K^n1 + X^n1).
+
 
 ## Proportional Positive Hill Function
-TODO
+
+    <propensity type="proportionalhillpositive" d="Y" s1="X" k="k1" K="K1" n="n1"/>
+
+A positive hill function propensity proportional to species d, with saturating input species s1, maximal rate k, cooperativity n, centered at K. For example, the above propensity would result in the general form rate(X) = k * Y * X^n1 / (K^n1 + X^n1).
 
 ## Proportional Negative Hill Function
-TODO
+
+    <propensity type="proportionalhillnegative" d="Y" s1="X" k="k1" K="K1" n="n1"/>
+
+A negative hill function propensity proportional to species d, with desaturating input species s1, maximal rate k, cooperativity n, centered at K. For example, the above propensity would result in the general form rate(X) = k * Y / (K^n1 + X^n1).
 
 ## General Propensities
 
