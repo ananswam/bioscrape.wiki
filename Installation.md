@@ -64,7 +64,7 @@ To install the bioscrape package, first check it out or download and extract it 
 
     python setup.py install
 
-Alternatively, if you have pip installed, you can get bioscrape by just running the following command from the terminal, which will automatically get the repository and then install the package.
+Warning: pip install currently not working! Please follow the above instructions. If you have pip installed, you can get bioscrape by just running the following command from the terminal, which will automatically get the repository and then install the package.
 
     pip install https://github.com/ananswam/bioscrape/archive/v0.0.1.tar.gz
 
