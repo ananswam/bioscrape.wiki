@@ -14,7 +14,7 @@
 
 * [BioSCRAPE XML](BioSCRAPE-XML)
 
-* [Model API (In beta)](Model-API-(In-beta))
+* [Model API](Model-API)
 
 * [Simulators](Simulators)
 
