@@ -70,6 +70,8 @@ Warning: pip install currently not working! Please follow the above instructions
 
 The installation will cause a bunch of C++ to be compiled. This may create a bunch of warnings and text. If there are no **errors**, you are fine and have probably completed a successful installation and can attempt to run the testing notebook.
 
+Note : When reinstalling, if you have any bioscrape related Jupyter notebook open or other bioscrape code running on your system already, then the installation is likely to fail. In this case, simply close all terminals (including Jupyter notebooks) that might be running bioscrape and then try installing agian. 
+
 ### Uninstalling
 
 If you want to uninstall, simply go to your site-packages folder for your Python distribution and delete the bioscrape directory as well as the bioscrape .egg file if one exists. This will uninstall the package.
