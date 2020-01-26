@@ -30,7 +30,11 @@ If you are trying to install and are getting errors that suggest some files are 
 
 ##### Windows
 
-The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](https://visualstudio.microsoft.com/visual-cpp-build-tools/). Once you have it installed, Python's setup procedure will automatically find the compiler when it runs.
+The standard compiler on Windows is the one that comes with Visual C++. You can get the compiler from [here](https://visualstudio.microsoft.com/visual-cpp-build-tools/). When installing visual C++, you need to make sure that the following features are downloaded and installed:
+1. Visual C++ Build tools core features [typically selected automatically]
+2. VC++ 2017 v141 toolset (x86, x64) [option name varies slightly and there may be multiple items with the same/similar name; install them all]. 
+3. Visual C++ 2017 Redistributable Update [if not available in your Visual C++ down-loader that is OK]. 
+4. Windows 10 SDK (10.0.16299.0) for Desktop C++ [option name may vary slightly]
 
 #### Python dependencies
 
