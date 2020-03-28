@@ -90,7 +90,7 @@ This will build the files into a local subdirectory called build/lib/bioscrape, 
 
 ## Testing and Examples
 
-To test the code and see some examples, run the [testing notebook](https://github.com/ananswam/bioscrape/blob/master/examples/examples.ipynb) and see if it works.
+To test the code and see some examples, run the one of the example notebooks (https://github.com/ananswam/bioscrape/blob/master/examples/) and see if it works.
 
 To run the testing notebook, from the main package directory, run the command
 
