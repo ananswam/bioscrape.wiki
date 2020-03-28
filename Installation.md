@@ -51,7 +51,7 @@ To make sure your anaconda is updated, run the following two commands. These are
 
 Then, in order to get the required dependencies, run the following commands.
 
-    conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython
+    conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython jupyter matplotlib sympy pandas
     pip install emcee
 
 ##### The hard way (NOT RECOMMENDED)
