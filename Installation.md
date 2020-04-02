@@ -4,7 +4,7 @@
 
 ### Required dependencies
 
-**Important:** To use this package you must be using a **64-bit** version of Python **3.7**.
+**Important:** To use this package you must be using a **64-bit** version of Python **3**. [As of April, 2020 versions up to 3.7 are supported. Not all the required packages are compatible with 3.8].
 
 #### C++ Compiler
 
