@@ -4,7 +4,7 @@
 
 ### Required dependencies
 
-**Important:** To use this package you must be using a **64-bit** version of Python **3**.
+**Important:** To use this package you must be using a **64-bit** version of Python **3.7**.
 
 #### C++ Compiler
 
@@ -42,7 +42,7 @@ The standard compiler on Windows is the one that comes with Visual C++. You can 
 
 The easy way to get all the required Python dependencies is to use [Anaconda](https://www.continuum.io/downloads). Make sure you download the Python 3 version for your machine (64 bit). If you already have Anaconda, then no need to download and install again.
 
-Once you have installed Anaconda, running the following commands will get you ready to install and use this package. numpy,scipy,matplotlib, cython, and sympy are absolutely required to use the software. libsbml is optional, but it is required if you want to import SBML model files. Running the following commands should get everything installed that you need.
+Once you have installed Anaconda, running the following commands will get you ready to install and use this package. numpy,scipy,matplotlib, cython, sympy, pandas, and emcee are absolutely required to use the software. libsbml, lxml, and beautifulsoup4 are required for loading/saving bioscrape XML and SBML model files. Running the following commands should get everything installed that you need.
 
 To make sure your anaconda is updated, run the following two commands. These are unnecessary if you have just installed anaconda.
 
@@ -51,8 +51,7 @@ To make sure your anaconda is updated, run the following two commands. These are
 
 Then, in order to get the required dependencies, run the following commands.
 
-    conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython jupyter matplotlib sympy pandas
-    pip install emcee
+    conda install -c SBMLTeam -c anaconda python-libsbml lxml beautifulsoup4 numpy scipy cython jupyter matplotlib sympy pandas emcee
 
 ##### The hard way (NOT RECOMMENDED)
 
